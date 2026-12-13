@@ -4,7 +4,7 @@
 
 **Blocked by:** 01 (Set up the app)
 
-**Status:** ready-for-agent
+**Status:** done
 
 **Spec:** `.scratch/studysprint-mvp/spec.md`
 
