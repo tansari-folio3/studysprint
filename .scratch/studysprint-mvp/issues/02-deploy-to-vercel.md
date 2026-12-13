@@ -4,15 +4,15 @@
 
 **Blocked by:** 01 (Set up the app)
 
-**Status:** ready-for-human
+**Status:** done
 
 Needs the user's own accounts: the repo has no git remote yet, so the user must create the GitHub repo, link the Vercel project and set the environment variables. An agent can prepare the steps and verify the result.
 
 **Spec:** `.scratch/studysprint-mvp/spec.md`
 
-- [ ] The repo is pushed to GitHub, and `main` is the production branch
-- [ ] The Vercel project is linked to the GitHub repo through Vercel's Git integration
-- [ ] The production URL serves the placeholder home page
-- [ ] A push to `main` triggers a new production deploy without manual steps
-- [ ] `SUPABASE_URL` and `SUPABASE_SECRET_KEY` are set in Vercel, for Production and Preview
-- [ ] A Supabase project exists, and its URL and secret key are kept only in Vercel and the local `.env.local` (never committed or printed)
+- [x] The repo is pushed to GitHub, and `main` is the production branch
+- [x] The Vercel project is linked to the GitHub repo through Vercel's Git integration
+- [x] The production URL serves the placeholder home page
+- [x] A push to `main` triggers a new production deploy without manual steps
+- [x] `SUPABASE_URL` and `SUPABASE_SECRET_KEY` are set in Vercel, for Production and Preview
+- [x] A Supabase project exists, and its URL and secret key are kept only in Vercel and the local `.env.local` (never committed or printed)
