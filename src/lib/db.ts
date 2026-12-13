@@ -108,3 +108,30 @@ export async function createCard(
     });
   if (error) throw new Error(`Failed to create card: ${error.message}`);
 }
+
+export type CardBox = { id: string; deckId: string; box: number };
+
+/** Returns null when no card has this id. Callers must pass a valid UUID. */
+export async function getCard(id: string): Promise<CardBox | null> {
+  const { data, error } = await db()
+    .from("cards")
+    .select("id, deck_id, box")
+    .eq("id", id)
+    .maybeSingle();
+  if (error) throw new Error(`Failed to get card: ${error.message}`);
+  if (!data) return null;
+  return { id: data.id, deckId: data.deck_id, box: data.box };
+}
+
+/** Saves a card's new box and when it was last reviewed. */
+export async function updateCardReview(
+  id: string,
+  box: number,
+  reviewedAt: Date,
+): Promise<void> {
+  const { error } = await db()
+    .from("cards")
+    .update({ box, last_reviewed_at: reviewedAt.toISOString() })
+    .eq("id", id);
+  if (error) throw new Error(`Failed to update card: ${error.message}`);
+}

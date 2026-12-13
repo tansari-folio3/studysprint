@@ -3,6 +3,11 @@ export const CARD_TEXT_MAX = 200;
 export const BOX_MIN = 1;
 export const BOX_MAX = 5;
 
+/** The box a card moves to after an answer. */
+export function nextBox(box: number, correct: boolean): number {
+  return correct ? Math.min(box + 1, BOX_MAX) : BOX_MIN;
+}
+
 export type ValidationResult<T> =
   | { ok: true; value: T }
   | { ok: false; errors: Partial<Record<keyof T, string>> };
