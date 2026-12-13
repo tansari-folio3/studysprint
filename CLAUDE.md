@@ -5,7 +5,7 @@ The PRD and tickets are in this repo (created by /to-spec and /to-tickets).
 Next.js (App Router, TypeScript), Tailwind, Supabase Postgres, Vitest.
 Deployed on Vercel. Package manager: npm. No AI or paid APIs.
 ## Commands
-npm run dev | npm test | npm run lint | npm run build
+npm run dev | npm test | npm run typecheck | npm run lint | npm run build
 ## Rules
 - One ticket at a time. Show a plan and wait for approval before coding.
 - Write tests first for all logic. Never delete or weaken a test to make it pass.
