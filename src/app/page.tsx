@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { listDecks } from "@/lib/db";
 import { SITE_NAME } from "@/lib/site";
 import { CreateDeckForm } from "./create-deck-form";
@@ -21,11 +22,16 @@ export default async function Home() {
         ) : (
           <ul className="divide-y divide-zinc-200 rounded border border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
             {decks.map((deck) => (
-              <li key={deck.id} className="flex justify-between px-4 py-3">
-                <span className="font-medium">{deck.name}</span>
-                <span className="text-sm text-zinc-600 dark:text-zinc-400">
-                  {deck.cardCount} {deck.cardCount === 1 ? "card" : "cards"}
-                </span>
+              <li key={deck.id}>
+                <Link
+                  href={`/decks/${deck.id}`}
+                  className="flex justify-between px-4 py-3 hover:bg-zinc-50 dark:hover:bg-zinc-900"
+                >
+                  <span className="font-medium">{deck.name}</span>
+                  <span className="text-sm text-zinc-600 dark:text-zinc-400">
+                    {deck.cardCount} {deck.cardCount === 1 ? "card" : "cards"}
+                  </span>
+                </Link>
               </li>
             ))}
           </ul>
