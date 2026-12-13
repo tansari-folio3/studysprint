@@ -26,6 +26,16 @@ export default async function DeckPage({
           ← All decks
         </Link>
         <h1 className="text-4xl font-semibold tracking-tight">{deck.name}</h1>
+        {cards.length > 0 ? (
+          <Link
+            href={`/decks/${deck.id}/study`}
+            className="self-start rounded bg-zinc-900 px-4 py-2 text-white dark:bg-zinc-100 dark:text-zinc-900"
+          >
+            Study
+          </Link>
+        ) : (
+          <p className="text-zinc-600 dark:text-zinc-400">Add cards to study</p>
+        )}
       </div>
       <AddCardForm deckId={deck.id} />
       <section className="flex flex-col gap-2">

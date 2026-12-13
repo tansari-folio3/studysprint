@@ -56,3 +56,35 @@ const UUID_PATTERN =
 export function isUuid(value: string): boolean {
   return UUID_PATTERN.test(value);
 }
+
+export type StudyOrderFields = {
+  box: number;
+  lastReviewedAt: string | null;
+  createdAt: string;
+};
+
+// Never-reviewed (null) sorts before any review time.
+function reviewTime(lastReviewedAt: string | null): number {
+  return lastReviewedAt === null ? -Infinity : Date.parse(lastReviewedAt);
+}
+
+/**
+ * A new array of the cards in study order: box ascending; within a box,
+ * never-reviewed first, then oldest review, then oldest card. Times are
+ * compared as instants, not as text. Does not change its input.
+ */
+export function orderForStudy<T extends StudyOrderFields>(
+  cards: readonly T[],
+): T[] {
+  return [...cards].sort(
+    (a, b) =>
+      a.box - b.box ||
+      compareTimes(reviewTime(a.lastReviewedAt), reviewTime(b.lastReviewedAt)) ||
+      compareTimes(Date.parse(a.createdAt), Date.parse(b.createdAt)),
+  );
+}
+
+// Plain subtraction gives NaN for -Infinity - -Infinity, so compare instead.
+function compareTimes(a: number, b: number): number {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
